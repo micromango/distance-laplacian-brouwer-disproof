@@ -1,0 +1,502 @@
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{thmstylethree}
+\newtheorem{definition}[theorem]{Definition}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Distance Laplacian Analog of Brouwer's Conjecture]{Disproof and Asymptotic Analysis of a Distance Laplacian Analog of Brouwer's Conjecture}
+
+\author*[1]{\fnm{Ruixuan} \sur{Zhang}}\email{252210603338@stu.just.edu.cn}
+
+\affil*[1]{\orgdiv{School of Materials Science and Engineering}, \orgname{Jiangsu University of Science and Technology}, \orgaddress{\city{Zhenjiang}, \country{China}}}
+
+\abstract{\unboldmath Zhou, Wang, and Chai (2025) asked whether $U_r(G)\le W(G)+\binom{r+2}{3}$ for every connected graph of order $n\ge2$ and every $1\le r\le n-1$, where $U_r$ sums the $r$ largest distance Laplacian eigenvalues and $W$ is the Wiener index. Huang (2026) identified the two diameter-$2$ exceptions, $K_{1,3}$ at $r=2$ and $K_{1,4}$ at $r=3$. We prove that every path $P_n$ with $n\ge4$ violates the inequality at $r=n-2$. On any tree, $U_r$ lies between the sum of the $r$ largest transmissions and that sum plus the distance spectral radius. On paths the maximum additive excess over $1\le r\le n$ is asymptotic to $\tfrac{3\sqrt{3}-5}{6}n^3$, and the maximum of $(U_r-W)/\binom{r+2}{3}$ tends to $1+\sqrt{2}/2$. Thus a universal coefficient on the binomial term must be at least $1+\sqrt{2}/2$. We conjecture that this value suffices. For symmetric spiders with a fixed number $k$ of arms of length $L$, the maximum excess is $\Theta(L^3)$ for $2\le k\le5$. For $k\ge6$ the inequality holds at every rank for all sufficiently large $L$. Two uniform caterpillars of diameter six refute a theorem of Alali et al.\ (2026). We enumerate all connected graphs of orders $2$--$7$ and all trees of orders $4$--$13$. Of the $2{,}285$ trees, $1{,}572$ violate the bound. For each graph we maximize the excess and ratio separately over $r$. At each tested order $n\ge4$ in each census, the path uniquely maximizes both quantities.}
+
+\keywords{Distance Laplacian matrix, Brouwer's conjecture, Wiener index, Eigenvalue sums, Path graphs, Spider trees}
+
+\pacs[MSC Classification]{05C50, 05C12, 15A42}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $G = (V, E)$ be a finite, simple, undirected, connected graph of order $n = |V| \ge 2$. For vertices $u, v \in V$, let $d_G(u, v)$ denote the shortest-path distance between $u$ and $v$ in $G$. The \emph{distance matrix} of $G$ is $D(G) = (d_G(u, v))_{u, v \in V}$, and the \emph{transmission} of a vertex $u \in V$ is $\Tr_G(u) = \sum_{v \in V} d_G(u, v)$. The \emph{Wiener index} (or transmission) of $G$ is
+\[
+W(G) = \sum_{\{u, v\} \subseteq V} d_G(u, v) = \frac{1}{2} \sum_{u \in V} \Tr_G(u).
+\]
+The \emph{distance Laplacian matrix} of $G$, introduced by \citet{AouchicheHansen2013,AouchicheHansen2014}, is
+\[
+D^L(G) = \diag(\Tr_G(v) : v \in V) - D(G).
+\]
+This matrix is real symmetric and positive semidefinite, with eigenvalues
+\[
+\partial_1^L(G) \ge \partial_2^L(G) \ge \cdots \ge \partial_{n-1}^L(G) > \partial_n^L(G) = 0
+\]
+satisfying $\sum_{i=1}^n \partial_i^L(G) = \tr(D^L(G)) = 2W(G)$. For a survey of distance Laplacian spectra, see \citet{RatherAouchiche2025}.
+
+For the ordinary Laplacian $L(G)$ of an $m$-edge graph, with eigenvalues $\lambda_1(G) \ge \cdots \ge \lambda_n(G) = 0$, Brouwer conjectured \citep[see][]{BrouwerHaemers2012} that
+\[
+\sum_{i=1}^r \lambda_i(G) \le m + \binom{r+1}{2} \qquad (1 \le r \le n).
+\]
+\citet{KothariTudose2026} recently presented a proof of Brouwer's conjecture. For the distance Laplacian, \citet{PirzadaKhan2023} obtained bounds on the partial sums
+\[
+U_r(G) \coloneqq \sum_{i=1}^r \partial_i^L(G).
+\]
+In view of the parallel between $\tr(L(G))=2m$ and $\tr(D^L(G))=2W(G)$, \citet[Question~1.3]{ZhouWangChai2025} asked whether every connected graph $G$ of order $n$ satisfies, for all $1\le r\le n-1$,
+\begin{equation}\label{eq:ZWC}
+U_r(G) \le W(G) + \binom{r+2}{3}.
+\end{equation}
+The case $r=n-1$ implies the case $r=n$, since $U_n(G)=U_{n-1}(G)$ and $\binom{n+2}{3}>\binom{n+1}{3}$.
+In their concluding remark, \citet[Section~4]{ZhouWangChai2025} further speculated that equality in~\eqref{eq:ZWC} holds only when $(G, r) = (P_2, 1)$ or $(G, r) = (P_n, n - 1)$. In fact, equality also holds for $(P_3, 1)$ since $U_1(P_3) = 5 = 4 + \binom{3}{3}$ and for $(C_4, 2)$ since $U_2(C_4) = 12 = 8 + \binom{4}{3}$, already disproving that equality characterization; more dramatically, as we prove below, $P_n$ strictly \emph{violates}~\eqref{eq:ZWC} at $r = n - 2$ whenever $n \ge 4$.
+
+Several subsequent papers studied~\eqref{eq:ZWC} on special graph families. \citet{MushtaqPirzadaKhan2026} verified~\eqref{eq:ZWC} for several families of graphs of diameter~$3$ and~$4$. \citet{Huang2026} proved~\eqref{eq:ZWC} for:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*,nosep,topsep=4pt]
+    \item every connected graph of diameter at most $D \ge 2$ provided $n \ge \lceil \frac{4}{9}(D+1)^3 \rceil$;
+    \item every diameter-$2$ graph, with the sole exceptions of the stars $K_{1,3}$ (at $r = 2$) and $K_{1,4}$ (at $r = 3$) \citep[Theorem~4.8]{Huang2026};
+    \item every connected graph of maximum degree $\Delta(G) = n - k$ once $n$ is sufficiently large in terms of $k$.
+\end{enumerate}
+\citet[Definition~2.3 and Theorem~3.2]{AlaliRaniMirNisar2026} claimed that~\eqref{eq:ZWC} holds for all uniform caterpillar trees of diameter at least~$6$. As we show by an exact rational variational argument in Proposition~\ref{prop:caterpillar} (and confirm in our exhaustive tree census), this claim fails as stated: attaching one pendant leaf to each vertex of $P_5$ yields a $10$-vertex uniform caterpillar of diameter~$6$ that strictly violates~\eqref{eq:ZWC} at $r = 6$ (and attaching one pendant leaf to each internal vertex of $P_7$ likewise yields a $12$-vertex diameter-$6$ counterexample at $r = 7$).
+
+Beyond the two diameter-$2$ counterexamples found by \citet{Huang2026}, we exhibit infinite families of trees of unbounded diameter that violate~\eqref{eq:ZWC}. We determine the exact asymptotic ratio on paths and hence a necessary lower bound on $C$ for any universal inequality $U_r(G) \le W(G) + C\binom{r+2}{3}$.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt,topsep=4pt]
+    \item \textbf{Tree spectral sandwich and caterpillar counterexamples (Section~\ref{sec:sandwich}):} For any tree $T$ of order $n \ge 2$, we prove that $U_r(T)$ is trapped between $\sum_{i=1}^r \Tr_i(T)$ and $\sum_{i=1}^r \Tr_i(T) + \rho_D(T)$ (Theorem~\ref{thm:sandwich}), where $\Tr_1(T) \ge \cdots \ge \Tr_n(T)$ are the sorted transmissions and $\rho_D(T)$ is the distance spectral radius. Because $\rho_D(T) \le \Tr_1(T) = O(n^2)$, the cubic-order behavior of $U_r(T)$ is completely governed by vertex transmissions. We also derive a general zero-sum subspace lower bound that refutes Theorem~3.2 of \citet{AlaliRaniMirNisar2026} (Proposition~\ref{prop:caterpillar}).
+    \item \textbf{Unified path disproof and sharp asymptotic constants (Section~\ref{sec:paths}):} Bounding $\partial_{n-1}^L(P_n)$ via a central vertex gives a short, unified proof that \emph{every} path graph $P_n$ ($n \ge 4$) violates~\eqref{eq:ZWC} at $r = n - 2$ (Theorem~\ref{thm:paths}\textup{(a)}). Combining this with Theorem~\ref{thm:sandwich}, we determine the exact asymptotic cubic excess $\frac{3\sqrt{3}-5}{6}\, n^3$ (attained at $r/n \to \sqrt{3} - 1$) and the exact asymptotic multiplicative ratio $1 + \frac{\sqrt{2}}{2}$ (attained at $r/n \to 2 - \sqrt{2}$). Thus any universal bound $U_r(G) \le W(G) + C\binom{r+2}{3}$ necessarily requires $C \ge 1 + \frac{\sqrt{2}}{2}$.
+    \item \textbf{Phase transition for symmetric spiders (Section~\ref{sec:spiders}):} For the subdivided star $S(k, L)$ consisting of $k \ge 2$ paths of length $L$ sharing one endpoint, we prove a sharp threshold between $k = 5$ and $k = 6$ (Theorem~\ref{thm:spiders}): inequality~\eqref{eq:ZWC} fails with $\Theta(L^3)$ excess for $k \in \{2, 3, 4, 5\}$ and all sufficiently large $L$, whereas it holds for every fixed $k \ge 6$ and all sufficiently large $L$.
+    \item \textbf{Exhaustive census and repaired conjectures (Section~\ref{sec:census}):} We enumerate all $995$ connected graphs on $2 \le n \le 7$ vertices and all $2{,}285$ non-isomorphic trees on $4 \le n \le 13$ vertices. Over $65\%$ of the trees at every tested order violate~\eqref{eq:ZWC}. For each graph $G$, we compute $\max_r\bigl(U_r(G)-W(G)-\binom{r+2}{3}\bigr)$ and $\max_r\frac{U_r(G)-W(G)}{\binom{r+2}{3}}$ over $1 \le r \le n$. At each order $n \ge 4$ in each census, $P_n$ uniquely maximizes both quantities. We conjecture that $C = 1 + \frac{\sqrt{2}}{2}$ suffices for every connected graph.
+\end{itemize}
+
+\section{Preliminaries, Tree Spectral Sandwich, and Uniform Caterpillars}\label{sec:sandwich}
+
+For any $n \times n$ real symmetric matrix $M$, let $\lambda_1(M) \ge \lambda_2(M) \ge \cdots \ge \lambda_n(M)$ denote its eigenvalues in non-increasing order. We recall three classical matrix-theoretic results.
+
+\begin{lemma}[Ky Fan's variational principle and inequality, {\citealp{Fan1949}}]\label{lem:fan}
+Let $A, B$ be $n \times n$ real symmetric matrices and let $1 \le r \le n$. Then
+\[
+\sum_{i=1}^r \lambda_i(A) = \max \left\{ \sum_{j=1}^r q_j^\top A q_j : q_1, \dots, q_r \in \mathbb{R}^n \text{ are pairwise orthonormal} \right\},
+\]
+and consequently
+\[
+\sum_{i=1}^r \lambda_i(A + B) \le \sum_{i=1}^r \lambda_i(A) + \sum_{i=1}^r \lambda_i(B).
+\]
+\end{lemma}
+
+Applying the variational principle to the standard basis vectors corresponding to the $r$ largest diagonal entries of $A$ recovers Schur's majorization inequality \citep{Schur1923}
+\begin{equation}\label{eq:schur}
+\sum_{i=1}^r \lambda_i(A) \ge \sum_{i=1}^r a_{(i)},
+\end{equation}
+where $a_{(1)} \ge a_{(2)} \ge \cdots \ge a_{(n)}$ are the diagonal entries of $A$ sorted in non-increasing order.
+
+\begin{lemma}[Graham--Pollak inertia theorem, {\citealp{GrahamPollak1971,GrahamLovasz1978}}]\label{lem:gp}
+Let $T$ be a tree of order $n \ge 2$. Then the distance matrix $D(T)$ has exactly one positive eigenvalue (its spectral radius $\rho_D(T) > 0$) and $n - 1$ strictly negative eigenvalues.
+\end{lemma}
+
+Combining Lemmas~\ref{lem:fan} and~\ref{lem:gp} yields a tight two-sided estimate for $U_r(T)$ on arbitrary trees.
+
+\begin{theorem}[Tree spectral sandwich inequality]\label{thm:sandwich}
+Let $T$ be a tree of order $n \ge 2$ with vertex transmissions sorted as $\Tr_1(T) \ge \Tr_2(T) \ge \cdots \ge \Tr_n(T)$ and distance spectral radius $\rho_D(T)$. Then for every $1 \le r \le n$,
+\begin{equation}\label{eq:sandwich}
+\sum_{i=1}^r \Tr_i(T) \le U_r(T) \le \sum_{i=1}^r \Tr_i(T) + \rho_D(T) \le \sum_{i=1}^r \Tr_i(T) + \Tr_1(T).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The lower bound $\sum_{i=1}^r \Tr_i(T) \le U_r(T)$ follows immediately from~\eqref{eq:schur} applied to $D^L(T)$, whose diagonal entries are the vertex transmissions of $T$.
+
+For the upper bound, decompose $D^L(T) = \diag(\Tr(T)) + (-D(T))$. By Lemma~\ref{lem:fan},
+\[
+U_r(T) \le \sum_{i=1}^r \Tr_i(T) + \sum_{i=1}^r \lambda_i(-D(T)).
+\]
+By Lemma~\ref{lem:gp}, the matrix $-D(T)$ has $n - 1$ strictly positive eigenvalues $\lambda_1(-D(T)) \ge \cdots \ge \lambda_{n-1}(-D(T)) > 0$ and a single negative eigenvalue $\lambda_n(-D(T)) = -\rho_D(T)$. Since $\tr(-D(T)) = 0$, the sum of all positive eigenvalues of $-D(T)$ is
+\[
+\sum_{i=1}^{n-1} \lambda_i(-D(T)) = \rho_D(T).
+\]
+Consequently, for every $1 \le r \le n$, we have $\sum_{i=1}^r \lambda_i(-D(T)) \le \rho_D(T)$. Finally, because $D(T)$ is a nonnegative symmetric matrix with row sums $\Tr_T(v)$, the standard Gershgorin/Perron--Frobenius bound gives $\rho_D(T) \le \max_{v \in V(T)} \Tr_T(v) = \Tr_1(T)$.
+\end{proof}
+
+\begin{remark}\label{rem:general-sandwich}
+For an arbitrary connected graph $G$ (not necessarily a tree), the same Ky Fan decomposition combined with
+\[
+\sum_{i=1}^r \lambda_i(-D(G)) \le \sum_{\lambda_j(-D(G)) > 0} \lambda_j(-D(G)) = \sum_{\lambda_j(D(G)) > 0} \lambda_j(D(G))
+\]
+(using $\tr(D(G)) = 0$) gives
+\[
+\sum_{i=1}^r \Tr_i(G) \le U_r(G) \le \sum_{i=1}^r \Tr_i(G) + s^+(D(G)),
+\]
+where $s^+(D(G)) \coloneqq \sum_{\lambda_j(D(G)) > 0} \lambda_j(D(G)) = \frac{1}{2}\mathcal{E}_D(G)$ is half the distance energy of $G$. For trees, Lemma~\ref{lem:gp} collapses $s^+(D(T))$ to the single eigenvalue $\rho_D(T) \le \Tr_1(T) \le \binom{n}{2}$, yielding an $O(n^2)$ sandwich width regardless of $r$.
+\end{remark}
+
+For finite counterexamples on small trees, Schur's diagonal bound~\eqref{eq:schur} can be sharpened by restricting $D^L(G)$ to zero-sum vectors supported on an $(r+1)$-vertex subset $S \subseteq V$. Specifically, let $|S| = r + 1 \ge 2$ and consider the $r$-dimensional subspace $H_S = \{x \in \mathbb{R}^V : \supp(x) \subseteq S,\; \mathbf{1}^\top x = 0\}$. On $\mathbb{R}^S$, the orthogonal projection onto $H_S$ is $I_S - \frac{1}{r+1}\mathbf{1}_S \mathbf{1}_S^\top$. Because $D^L(G)\mathbf{1}_V = 0$, we have $\mathbf{1}_S^\top D^L(G)\mathbf{1}_S = -\mathbf{1}_S^\top D^L(G)\mathbf{1}_{V \setminus S} = \sum_{u \in S,\, w \in V \setminus S} d_G(u, w)$. Choosing an orthonormal basis of $H_S$ in Lemma~\ref{lem:fan} therefore yields
+\begin{align}
+U_r(G) &\ge \tr\!\left(D^L(G)[S]\Bigl(I_S - \frac{1}{r+1}\mathbf{1}_S \mathbf{1}_S^\top\Bigr)\right) \notag\\
+       &= \sum_{u \in S} \Tr_G(u) - \frac{1}{r+1}\sum_{u \in S,\, w \in V \setminus S} d_G(u, w). \label{eq:subspace-lb}
+\end{align}
+We use~\eqref{eq:subspace-lb} to record a concrete counterexample to Theorem~3.2 of \citet{AlaliRaniMirNisar2026}, which asserted that~\eqref{eq:ZWC} holds for all uniform caterpillars of diameter at least~$6$.
+
+\begin{proposition}[Counterexamples on diameter-$6$ uniform caterpillars]\label{prop:caterpillar}
+Let $G$ be the $10$-vertex comb formed by attaching one pendant leaf $\ell_t$ to each vertex $v_t$ of the spine $P_5 = v_1 v_2 v_3 v_4 v_5$. Then $G$ is a uniform caterpillar of diameter~$6$ with $W(G) = 125$, and
+\[
+U_6(G) \ge \frac{1318}{7} > 181 = W(G) + \binom{8}{3}.
+\]
+\end{proposition}
+
+\begin{proof}
+Deleting all five pendant vertices $\ell_1, \dots, \ell_5$ leaves the spine $P_5$ of length~$4$, in which every spine vertex (and in particular every internal spine vertex $v_2, v_3, v_4$) is adjacent to exactly one pendant leaf; moreover, $d_G(\ell_1, \ell_5) = 6 = \diam(G)$. Since the vertex transmissions of $P_5$ are $(10, 7, 6, 7, 10)$, each spine vertex satisfies $\Tr_G(v_t) = 2\Tr_{P_5}(t) + 5$, giving $(25, 19, 17, 19, 25)$, while each leaf satisfies $\Tr_G(\ell_t) = \Tr_G(v_t) + 8$, giving $(33, 27, 25, 27, 33)$. Summing all ten transmissions gives $2W(G) = 250$, so $W(G) = 125$.
+
+Now apply~\eqref{eq:subspace-lb} with $r = 6$ and $S = \{\ell_1, \ell_2, \ell_3, \ell_4, \ell_5, v_1, v_5\}$ ($|S| = 7$), whose complement $V \setminus S = \{v_2, v_3, v_4\}$ induces $P_3$ of Wiener index~$4$. We have $\sum_{u \in S} \Tr_G(u) = 145 + 50 = 195$ and
+\[
+\sum_{u \in S,\, w \in V \setminus S} d_G(u, w) = \sum_{w \in V \setminus S} \Tr_G(w) - 2W_G(V \setminus S) = (19 + 17 + 19) - 2 \cdot 4 = 47.
+\]
+Hence~\eqref{eq:subspace-lb} gives $U_6(G) \ge 195 - \frac{47}{7} = \frac{1318}{7} = 188\tfrac{2}{7} > 181 = 125 + \binom{8}{3}$ (numerically $U_6(G) \approx 189.7352$).
+\end{proof}
+
+\begin{remark}\label{rem:caterpillar-alt}
+If one interprets Definition~2.3 of \citet{AlaliRaniMirNisar2026} by attaching one pendant leaf to each of the five internal vertices of a diametral path $P_7 = u_0 u_1 \cdots u_6$ (yielding a $12$-vertex caterpillar $G'$ of diameter~$6$ and Wiener index $W(G') = 201$, whose spine $u_1 \cdots u_5$ has two pendant leaves at $u_1, u_5$ and one at $u_2, u_3, u_4$), taking $S$ in~\eqref{eq:subspace-lb} to consist of all seven leaves together with $u_1$ ($|S| = 8$, $\sum_{u \in S}\Tr_{G'}(u) = 298$, $\sum_{u \in S,\, w \notin S} d_{G'}(u, w) = 84$) gives $U_7(G') \ge 298 - \frac{84}{8} = \frac{575}{2} = 287.5 > 285 = 201 + \binom{9}{3}$. Thus their Theorem~3.2 fails under either convention.
+\end{remark}
+
+\section{Complete Disproof on Path Graphs and Sharp Asymptotics}\label{sec:paths}
+
+Let $P_n$ denote the path graph on vertices $\{1, 2, \dots, n\}$ with edges $\{t, t+1\}$ for $1 \le t \le n - 1$. The transmission of vertex $t$ is
+\begin{equation}\label{eq:path-tr}
+\Tr_{P_n}(t) = \sum_{s=1}^n |t - s| = \binom{t}{2} + \binom{n - t + 1}{2} = \frac{n(n+1)}{2} - (n+1)t + t^2,
+\end{equation}
+and the Wiener index of $P_n$ is
+\begin{equation}\label{eq:path-W}
+W(P_n) = \binom{n+1}{3} = \frac{n(n^2 - 1)}{6}.
+\end{equation}
+By~\eqref{eq:path-tr}, $\Tr_{P_n}(t) = \Tr_{P_n}(n + 1 - t)$ and $\Tr_{P_n}(t)$ is strictly decreasing for $1 \le t \le \lceil n/2 \rceil$. Hence, for any even integer $r = 2k$ ($0 \le k \le \lfloor n/2 \rfloor$), the $2k$ largest transmissions occur at $t \in \{1, \dots, k\} \cup \{n - k + 1, \dots, n\}$, and their exact sum is
+\begin{align}
+S(n, 2k) \coloneqq \sum_{i=1}^{2k} \Tr_i(P_n) &= 2 \sum_{t=1}^k \left( \frac{n(n+1)}{2} - (n+1)t + t^2 \right) \notag\\
+&= k n(n+1) - (n+1)k(k+1) + \frac{k(k+1)(2k+1)}{3} \notag\\
+&= k(n+1)(n - k - 1) + \frac{k(k+1)(2k+1)}{3}. \label{eq:path-S}
+\end{align}
+
+\begin{theorem}\label{thm:paths}
+The path graphs $P_n$ satisfy the following properties:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,topsep=4pt]
+    \item For every integer $n \ge 4$, inequality~\eqref{eq:ZWC} fails at $r = n - 2$:
+    \[
+    U_{n-2}(P_n) > W(P_n) + \binom{n}{3}.
+    \]
+    \item The maximum additive violation grows cubically with exact leading constant
+    \[
+    \lim_{n \to \infty} \frac{1}{n^3} \max_{1 \le r \le n} \left( U_r(P_n) - W(P_n) - \binom{r+2}{3} \right) = \frac{3\sqrt{3} - 5}{6} \approx 0.032692,
+    \]
+    attained asymptotically at $r/n \to \sqrt{3} - 1 \approx 0.73205$.
+    \item The maximum multiplicative ratio satisfies
+    \[
+    \lim_{n \to \infty} \max_{1 \le r \le n} \frac{U_r(P_n) - W(P_n)}{\binom{r+2}{3}} = 1 + \frac{\sqrt{2}}{2} \approx 1.707107,
+    \]
+    attained asymptotically at $r/n \to 2 - \sqrt{2} \approx 0.58579$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part~\textup{(a)}.} Let $\mu \coloneqq \partial_{n-1}^L(P_n)$ denote the smallest positive eigenvalue of $D^L(P_n)$, and let $c = \lceil n/2 \rceil$ be a central vertex of $P_n$. By~\eqref{eq:path-tr}, $\Tr_{P_n}(c) = \lfloor n^2/4 \rfloor$ (namely $m^2$ when $n = 2m$ and $m(m+1)$ when $n = 2m + 1$). Since $w \coloneqq e_c - \frac{1}{n}\mathbf{1}$ is orthogonal to the null eigenvector $\mathbf{1}$ of $D^L(P_n)$, with $\|w\|_2^2 = \frac{n-1}{n}$ and $w^\top D^L(P_n) w = e_c^\top D^L(P_n) e_c = \Tr_{P_n}(c)$, the Courant--Fischer theorem gives
+\[
+\mu \le \frac{w^\top D^L(P_n) w}{\|w\|_2^2} = \frac{n}{n - 1}\Tr_{P_n}(c) = \frac{n}{n - 1}\left\lfloor \frac{n^2}{4} \right\rfloor \le \frac{n^3}{4(n - 1)}.
+\]
+For every $n \ge 4$, we have $2(n - 1)^2 - n^2 = n(n - 4) + 2 > 0$, and hence $\mu \le \frac{n^3}{4(n-1)} < \frac{n(n-1)}{2} = \binom{n}{2}$. Because $\sum_{i=1}^{n-1} \partial_i^L(P_n) = 2W(P_n)$ and $W(P_n) = \binom{n+1}{3}$, setting $r = n - 2 \in \{2, \dots, n - 1\}$ yields
+\begin{align*}
+U_{n-2}(P_n) - W(P_n) - \binom{n}{3} &= \bigl(2W(P_n) - \mu\bigr) - W(P_n) - \binom{n}{3} \\
+&= \binom{n+1}{3} - \binom{n}{3} - \mu = \binom{n}{2} - \mu > 0.
+\end{align*}
+
+\textbf{Part~\textup{(b)}.} The bounds in part~\textup{(a)} give an excess of order $n^2$ at $r=n-2$. To find the maximum over all ranks, set $\alpha = r/n \in (0, 1]$ and $k = \lfloor r/2 \rfloor$, so $r - 2k \in \{0, 1\}$. Since $\Tr_1(P_n) = \binom{n}{2} = O(n^2)$, we have
+\[
+S(n, 2k) \le \sum_{i=1}^r \Tr_i(P_n) \le S(n, 2k) + \binom{n}{2}.
+\]
+Using $2k = \alpha n + O(1)$ in~\eqref{eq:path-S}, we expand
+\[
+S(n, 2k) = \frac{\alpha}{2} n^3 - \frac{\alpha^2}{4} n^3 + \frac{\alpha^3}{12} n^3 + O(n^2) = \frac{6\alpha - 3\alpha^2 + \alpha^3}{12}\, n^3 + O(n^2),
+\]
+where the implied $O(n^2)$ constant is uniform over all $1 \le r \le n$. By Theorem~\ref{thm:sandwich}, $U_r(P_n) = \sum_{i=1}^r \Tr_i(P_n) + O(n^2)$ uniformly in $r$. Subtracting $W(P_n) = \frac{1}{6}n^3 + O(n)$ and $\binom{r+2}{3} = \frac{\alpha^3}{6}n^3 + O(n^2)$ gives, uniformly over $1 \le r \le n$,
+\begin{equation}\label{eq:path-asymp}
+\frac{U_r(P_n) - W(P_n) - \binom{r+2}{3}}{n^3} = f(\alpha) + O\!\left(\frac{1}{n}\right), \qquad f(\alpha) \coloneqq \frac{-2 + 6\alpha - 3\alpha^2 - \alpha^3}{12}.
+\end{equation}
+If $r/n \to a \in [0,1]$, then~\eqref{eq:path-asymp} gives a limiting normalized excess of $f(a)=(1-a)(a^2+4a-2)/12$. This limit is positive exactly when $\sqrt{6}-2<a<1$, in which case the additive excess is $\Theta(n^3)$.
+
+On $[0, 1]$, we have $f'(\alpha) = \frac{1}{4}(2 - 2\alpha - \alpha^2)$, which has a unique root in $[0, 1]$ at $\alpha^* = \sqrt{3} - 1$. Since $f'(\alpha) > 0$ on $[0, \alpha^*)$ and $f'(\alpha) < 0$ on $(\alpha^*, 1]$, the point $\alpha^*$ is the unique global maximizer of $f$ on $[0, 1]$, with value
+\[
+f(\sqrt{3} - 1) = \frac{-2 + 6(\sqrt{3} - 1) - 3(4 - 2\sqrt{3}) - (6\sqrt{3} - 10)}{12} = \frac{6\sqrt{3} - 10}{12} = \frac{3\sqrt{3} - 5}{6}.
+\]
+Because the mesh $\{r/n : 1 \le r \le n\}$ approximates $\alpha^*$ within $1/n$ and $f$ is Lipschitz on $[0, 1]$, the limit in~\textup{(b)} follows from~\eqref{eq:path-asymp}.
+
+\textbf{Part~\textup{(c)}.} First observe that for every $n \ge 9$ and every $1 \le r \le \lfloor n/4 \rfloor$, Theorem~\ref{thm:sandwich} implies
+\[
+U_r(P_n) \le (r + 1)\Tr_1(P_n) \le \frac{n + 4}{4} \cdot \frac{n(n - 1)}{2} = \frac{n^3 + 3n^2 - 4n}{8} < \frac{n^3 - n}{6} = W(P_n),
+\]
+because $4(n^3 - n) - 3(n^3 + 3n^2 - 4n) = n(n - 1)(n - 8) > 0$ for all $n \ge 9$. Since $U_{n-1}(P_n) - W(P_n) = W(P_n) > 0$, the maximum of $(U_r(P_n) - W(P_n)) / \binom{r+2}{3}$ over $1 \le r \le n$ is attained at some $r > n/4$ whenever $n \ge 9$.
+
+For $r>n/4$ and $\alpha=r/n$, the denominator satisfies $\binom{r+2}{3}/n^3 \ge \alpha^3/6 > 1/384$. Dividing the uniform expansion
+\[
+\frac{U_r(P_n) - W(P_n)}{n^3} = \frac{-2 + 6\alpha - 3\alpha^2 + \alpha^3}{12} + O\!\left(\frac{1}{n}\right)
+\]
+by $\binom{r+2}{3}/n^3 = \frac{\alpha^3}{6} + O(n^{-1})$ yields, uniformly over $\alpha \in [1/4, 1]$,
+\[
+\frac{U_r(P_n) - W(P_n)}{\binom{r+2}{3}} = R(\alpha) + O\!\left(\frac{1}{n}\right), \qquad R(\alpha) \coloneqq \frac{-2 + 6\alpha - 3\alpha^2 + \alpha^3}{2\alpha^3}.
+\]
+Setting $t = 1/\alpha \in [1, 4]$, we rewrite $R(\alpha) = \tilde{R}(t) \coloneqq \frac{1}{2} - \frac{3}{2}t + 3t^2 - t^3$. Its derivative $\tilde{R}'(t) = -3t^2 + 6t - \frac{3}{2} = -\frac{3}{2}(2t^2 - 4t + 1)$ vanishes at $t = 1 \pm \frac{\sqrt{2}}{2}$. The unique critical point in $[1, 4]$ is $t^* = 1 + \frac{\sqrt{2}}{2}$, where $\tilde{R}'$ changes sign from positive to negative. Evaluating at $t^*$ gives
+\[
+\tilde{R}\!\left(1 + \frac{\sqrt{2}}{2}\right) = \frac{1}{2} - \frac{3}{2}\!\left(1 + \frac{\sqrt{2}}{2}\right) + 3\!\left(\frac{3}{2} + \sqrt{2}\right) - \left(\frac{5}{2} + \frac{7\sqrt{2}}{4}\right) = 1 + \frac{\sqrt{2}}{2},
+\]
+corresponding to $\alpha^* = 1/t^* = 2 - \sqrt{2} \in (1/4, 1)$. This proves~\textup{(c)}.
+\end{proof}
+
+\begin{corollary}\label{cor:constant}
+If a constant $C > 0$ satisfies $U_r(G) \le W(G) + C\binom{r+2}{3}$ for all connected graphs $G$ of order $n \ge 2$ and all $1 \le r \le n$, then necessarily $C \ge 1 + \frac{\sqrt{2}}{2}$.
+\end{corollary}
+
+\section{A Sharp Phase Transition for Symmetric Spiders}\label{sec:spiders}
+
+To illustrate how graph branching controls the validity of~\eqref{eq:ZWC}, consider the symmetric spider (subdivided star) $S(k, L)$ formed by joining $k \ge 2$ paths of length $L \ge 1$ at a single central vertex $v_0$. Thus $S(k, L)$ is a tree of order $n = kL + 1$ and diameter $2L$, with $S(2, L) \cong P_{2L+1}$.
+
+\begin{lemma}\label{lem:spider-tr}
+In $S(k, L)$, a vertex at distance $d \in \{0, 1, \dots, L\}$ from the center $v_0$ has transmission
+\begin{equation}\label{eq:spider-tr}
+\Tr_{S(k, L)}(d) = d^2 + (k - 2)Ld + \frac{kL(L + 1)}{2},
+\end{equation}
+and the Wiener index of $S(k, L)$ is
+\begin{equation}\label{eq:spider-W}
+W(S(k, L)) = \frac{kL(L + 1)\bigl((3k - 2)L + 2\bigr)}{6}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $d = 0$, the center has $k$ arms with vertices at distances $1, \dots, L$, giving $\Tr_{S(k, L)}(0) = k\sum_{j=1}^L j = \frac{kL(L+1)}{2}$, matching~\eqref{eq:spider-tr}. For a vertex at distance $d \ge 1$ on one arm, its distances to $v_0$, to the $L$ vertices on its own arm, and to the $(k - 1)L$ vertices on the remaining $k - 1$ arms sum to
+\begin{align*}
+\Tr_{S(k, L)}(d) &= d + \sum_{j=1}^L |d - j| + (k - 1)\sum_{j=1}^L (d + j) \\
+&= d + \left(d^2 - (L + 1)d + \frac{L(L + 1)}{2}\right) + (k - 1)\left(Ld + \frac{L(L + 1)}{2}\right) \\
+&= d^2 + (k - 2)Ld + \frac{kL(L + 1)}{2}.
+\end{align*}
+Summing over $v_0$ and all $k$ arms gives
+\begin{align*}
+2W(S(k, L)) &= \frac{kL(L + 1)}{2} + k \sum_{d=1}^L \left(d^2 + (k - 2)Ld + \frac{kL(L + 1)}{2}\right) \\
+&= kL(L + 1)\left(\frac{1}{2} + \frac{2L + 1}{6} + \frac{(k - 2)L}{2} + \frac{kL}{2}\right) \\
+&= \frac{kL(L + 1)\bigl((3k - 2)L + 2\bigr)}{3},
+\end{align*}
+which yields~\eqref{eq:spider-W}.
+\end{proof}
+
+\begin{theorem}[Spider dichotomy]\label{thm:spiders}
+Let $k \ge 2$ be a fixed integer, and consider the family of symmetric spiders $S(k, L)$ as $L \to \infty$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,topsep=4pt]
+    \item If $k \in \{2, 3, 4, 5\}$, then for all sufficiently large $L$ there exists $r \in \{1, \dots, kL\}$ such that
+    \[
+    U_r(S(k, L)) - W(S(k, L)) - \binom{r+2}{3} = \Omega_k(L^3) > 0.
+    \]
+    \item If $k \ge 6$, then there exists $L_0(k)$ such that for all $L \ge L_0(k)$ and every $1 \le r \le kL + 1$,
+    \[
+    U_r(S(k, L)) \le W(S(k, L)) + \binom{r+2}{3}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any $1 \le r \le kL$, write $\alpha = r / (kL) \in (0, 1]$ and let $q = \lfloor r/k \rfloor$, so $r = kq + b$ with $0 \le b < k$ and $q = \alpha L + O(1)$. Because $\Tr_{S(k, L)}(d)$ in~\eqref{eq:spider-tr} is strictly increasing in $d \in \{0, 1, \dots, L\}$ for all $k \ge 2$, the $r$ largest transmissions belong to the $q$ outermost layers ($d = L - q + 1, \dots, L$, each of multiplicity $k$) together with $b$ vertices at layer $d = L - q$. Since $\Tr_1(S(k, L)) = \Tr_{S(k, L)}(L) = O_k(L^2)$ and the function $h(x) \coloneqq x^2 + (k - 2)x + \frac{k}{2}$ is non-decreasing on $[0, 1]$ with $0 \le h(x) \le \frac{3k - 2}{2}$, comparing the right Riemann sum $\frac{1}{L}\sum_{d = L - q + 1}^L h(d/L)$ with $\int_{1 - q/L}^1 h(x)\,dx$ (error at most $\frac{h(1) - h(0)}{L}$) and shifting the lower limit from $1 - q/L$ to $1 - \alpha$ (which differ by less than $1/L$, including the case $q = 0$) yields, uniformly in $1 \le r \le kL$,
+\begin{align*}
+\sum_{i=1}^r \Tr_i(S(k, L))
+&= k \sum_{d = L - q + 1}^L \left(d^2 + (k - 2)Ld + \frac{k}{2}L^2\right) + O_k(L^2) \\
+&= k L^3 \int_{1 - \alpha}^{1} \left(x^2 + (k - 2)x + \frac{k}{2}\right)\, dx + O_k(L^2) \\
+&= k L^3 \left( \frac{3k - 2}{2}\alpha - \frac{k}{2}\alpha^2 + \frac{1}{3}\alpha^3 \right) + O_k(L^2).
+\end{align*}
+By Theorem~\ref{thm:sandwich}, $U_r(S(k, L)) = \sum_{i=1}^r \Tr_i(S(k, L)) + O_k(L^2)$ uniformly in $r$. Combining this with $W(S(k, L)) = \frac{k(3k - 2)}{6}L^3 + O_k(L^2)$ from~\eqref{eq:spider-W} and $\binom{r+2}{3} = \frac{k^3 \alpha^3}{6} L^3 + O_k(L^2)$, we obtain uniformly over $1 \le r \le kL$:
+\begin{equation}\label{eq:spider-asymp}
+U_r(S(k, L)) - W(S(k, L)) - \binom{r+2}{3} = \frac{k}{6} g_k(\alpha) L^3 + O_k(L^2),
+\end{equation}
+where
+\[
+g_k(\alpha) \coloneqq -(k^2 - 2)\alpha^3 - 3k\alpha^2 + 3(3k - 2)\alpha - (3k - 2).
+\]
+
+\textbf{Part~\textup{(a)}.} Choose $r = k \lfloor 3L/5 \rfloor$, so $\alpha = 3/5 + O(L^{-1})$. Evaluating $g_k$ at $\alpha = 3/5$ gives
+\[
+g_k\!\left(\frac{3}{5}\right) = \frac{-27k^2 + 165k - 146}{125},
+\]
+which takes the strictly positive values $\frac{76}{125}, \frac{106}{125}, \frac{82}{125}, \frac{4}{125}$ for $k = 2, 3, 4, 5$, respectively. By~\eqref{eq:spider-asymp}, the violation is $\Omega_k(L^3) > 0$ for all sufficiently large $L$.
+
+\textbf{Part~\textup{(b)}.} First, at $r = n = kL + 1$, every connected graph $G$ of order $n$ satisfies $W(G) \le W(P_n) = \binom{n+1}{3} < \binom{n+2}{3}$, so $U_n(G) = 2W(G) < W(G) + \binom{n+2}{3}$ holds automatically.
+
+Now let $k \ge 6$ and $1 \le r \le kL$, so $\alpha = r/(kL) \in (0, 1]$. Since $k \mapsto \frac{k^2 - 2}{3k - 2}$ is strictly increasing for $k \ge 2$ (its derivative is $\frac{3k^2 - 4k + 6}{(3k - 2)^2} > 0$), we have for every $k \ge 6$:
+\[
+\frac{k^2 - 2}{3k - 2} \ge \frac{36 - 2}{18 - 2} = \frac{17}{8} \qquad \text{and} \qquad \frac{3k}{3k - 2} > 1.
+\]
+Therefore, for all $\alpha \in [0, 1]$,
+\[
+\frac{g_k(\alpha)}{3k - 2} = -\frac{k^2 - 2}{3k - 2}\alpha^3 - \frac{3k}{3k - 2}\alpha^2 + 3\alpha - 1 \le -\frac{1}{8}\, p(\alpha),
+\]
+where $p(\alpha) \coloneqq 17\alpha^3 + 8\alpha^2 - 24\alpha + 8$. On $[0, \infty)$, the derivative $p'(\alpha) = 51\alpha^2 + 16\alpha - 24$ has a unique positive root $\alpha^* = \frac{-8 + \sqrt{1288}}{51}$, where $p$ attains its global minimum on $[0, \infty)$. Using the exact polynomial identity
+\[
+153\, p(\alpha) = (51\alpha + 8)\, p'(\alpha) + 1416 - 2576\alpha,
+\]
+we evaluate at $\alpha = \alpha^*$ (where $p'(\alpha^*) = 0$):
+\[
+p(\alpha^*) = \frac{1416 - 2576\alpha^*}{153} = \frac{8\bigl(11603 - 322\sqrt{1288}\bigr)}{7803}.
+\]
+Because $11603^2 = 134{,}629{,}609 > 133{,}544{,}992 = 322^2 \cdot 1288$, we have $p(\alpha^*) > 0$ (numerically $p(\alpha^*) \approx 0.048016$). Hence, uniformly for all $k \ge 6$ and all $\alpha \in [0, 1]$,
+\[
+g_k(\alpha) \le -\frac{p(\alpha^*)}{8}(3k - 2) < 0.
+\]
+Substituting this strictly negative uniform bound into~\eqref{eq:spider-asymp} shows that~\eqref{eq:ZWC} holds for $S(k, L)$ simultaneously for all $1 \le r \le kL$ once $L$ is sufficiently large.
+\end{proof}
+
+\section{Computational Census and Repaired Conjectures}\label{sec:census}
+
+We enumerated all $995$ connected graphs of orders $2$--$7$ (Table~\ref{tab:census-connected}) and all $2{,}285$ non-isomorphic trees of orders $4$--$13$ (Table~\ref{tab:census-trees}) using \texttt{NetworkX}. For each graph we computed the distance Laplacian eigenvalues with \texttt{NumPy}'s symmetric eigensolver. We counted a violation when the maximum additive excess over $r$ exceeded $10^{-9}$. The accompanying script \texttt{verify\_results.py} reproduces both tables.
+
+Consistent with Huang's classification \citep[Theorem~4.8]{Huang2026}, the only diameter-$2$ counterexamples among $n \le 7$ are $K_{1,3}$ ($r = 2$) and $K_{1,4}$ ($r = 3$). At diameter~$3$, there are already $25$ counterexamples on $n \le 7$ vertices (and the double star $DS(3, 3)$ on $n = 8$ vertices also violates~\eqref{eq:ZWC} at $r = 5$ by $+0.2915$). Among trees, $1{,}572$ out of $2{,}285$ trees ($68.8\%$, and over $65\%$ at every order $4 \le n \le 13$) violate~\eqref{eq:ZWC}, including the diameter-$6$ uniform caterpillars of Proposition~\ref{prop:caterpillar} and Remark~\ref{rem:caterpillar-alt}.
+
+\begin{table}[!htb]
+\centering
+\caption{Exhaustive census of violations of~\eqref{eq:ZWC} across all connected graphs of order $2 \le n \le 7$. For each graph we maximize the additive excess and the ratio separately over $1 \le r \le n$. At each order $n \ge 4$, $P_n$ uniquely maximizes both quantities.}
+\label{tab:census-connected}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Connected graphs & Violations & Fraction & Max additive excess & Max ratio \\
+\midrule
+$2$ & $1$   & $0$  & $0.0\%$  & $0.0000$ & $1.0000$ \\
+$3$ & $2$   & $0$  & $0.0\%$  & $0.0000$ & $1.0000$ \\
+$4$ & $6$   & $2$  & $33.3\%$ & $1.2361$ & $1.3090$ \\
+$5$ & $21$  & $6$  & $28.6\%$ & $3.0000$ & $1.3000$ \\
+$6$ & $112$ & $19$ & $17.0\%$ & $5.2461$ & $1.4246$ \\
+$7$ & $853$ & $61$ & $7.2\%$  & $8.7343$ & $1.4367$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Exhaustive census of violations of~\eqref{eq:ZWC} across all non-isomorphic trees of order $4 \le n \le 13$. The last two columns maximize first over $1 \le r \le n$ for each tree and then over all trees of the given order. Only $P_n$ attains either reported maximum.}
+\label{tab:census-trees}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Trees & Violations & Fraction & Max additive excess & Max ratio \\
+\midrule
+$4$  & $2$       & $2$   & $100.0\%$ & $1.2361$  & $1.3090$ \\
+$5$  & $3$       & $3$   & $100.0\%$ & $3.0000$  & $1.3000$ \\
+$6$  & $6$       & $5$   & $83.3\%$  & $5.2461$  & $1.4246$ \\
+$7$  & $11$      & $10$  & $90.9\%$  & $8.7343$  & $1.4367$ \\
+$8$  & $23$      & $19$  & $82.6\%$  & $14.2484$ & $1.4731$ \\
+$9$  & $47$      & $38$  & $80.9\%$  & $20.7429$ & $1.5069$ \\
+$10$ & $106$     & $83$  & $78.3\%$  & $28.2492$ & $1.4995$ \\
+$11$ & $235$     & $172$ & $73.2\%$  & $38.7462$ & $1.5440$ \\
+$12$ & $551$     & $389$ & $70.6\%$  & $51.4895$ & $1.5415$ \\
+$13$ & $1{,}301$ & $851$ & $65.4\%$  & $65.7477$ & $1.5652$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also tested single-chord paths ($n \in \{10,16,24\}$), clique-bridged paths ($n \le 40$), double brooms and dumbbells ($n \le 80$), subdivided stars ($n \le 181$), connected graphs obtained by hill climbing ($n \in \{12,20\}$), and random trees up to $n=200$. For every graph $G$ in these experiments and the two censuses, both $\max_r\bigl(U_r(G)-W(G)-\binom{r+2}{3}\bigr)$ and $\max_r\frac{U_r(G)-W(G)}{\binom{r+2}{3}}$, taken over $1 \le r \le n$, were at most their respective values on $P_n$. Every observed maximum ratio was below $1 + \frac{\sqrt{2}}{2}$.
+
+Combined with Theorem~\ref{thm:paths}\textup{(c)} and Corollary~\ref{cor:constant}, this computational evidence motivates the following repaired version of Question~1.3 of \citet{ZhouWangChai2025}.
+
+\begin{conjecture}[Repaired distance Laplacian Brouwer inequality]\label{conj:repaired}
+For every connected graph $G$ of order $n \ge 2$ and every $1 \le r \le n$,
+\[
+U_r(G) \le W(G) + \left(1 + \frac{\sqrt{2}}{2}\right)\binom{r+2}{3}.
+\]
+By Theorem~\ref{thm:paths}\textup{(c)}, the constant $1 + \frac{\sqrt{2}}{2}$ cannot be replaced by any smaller number.
+\end{conjecture}
+
+\begin{conjecture}[Path extremality]\label{conj:extremal}
+Among all connected graphs $G$ of fixed order $n \ge 4$, the path graph $P_n$ uniquely maximizes both
+\[
+\max_{1 \le r \le n} \left( U_r(G) - W(G) - \binom{r+2}{3} \right) \qquad \text{and} \qquad \max_{1 \le r \le n} \frac{U_r(G) - W(G)}{\binom{r+2}{3}}.
+\]
+\end{conjecture}
+
+Note that maximizing over $r$ before comparing graphs is essential in Conjecture~\ref{conj:extremal}, since $P_n$ need not be extremal at a fixed rank. For instance, at $r = 1$, Theorem~\ref{thm:sandwich} gives $U_1(P_{10}) - W(P_{10}) \le 2\binom{10}{2} - \binom{11}{3} = -75$, whereas in the star $K_{1,9}$ the difference of two leaf basis vectors has Rayleigh quotient $19$, yielding $U_1(K_{1,9}) - W(K_{1,9}) \ge 19 - 81 = -62 > -75$.
+
+Establishing Conjecture~\ref{conj:repaired}---even initially for all trees via the transmission reduction in Theorem~\ref{thm:sandwich}, where $\sum_{i=1}^r \Tr_i(T) - W(T) = W_T(S) - W_T(V \setminus S)$ with $W_T(A) \coloneqq \sum_{\{u, v\} \subseteq A} d_T(u, v)$ for the set $S$ of $r$ highest-transmission vertices---remains an attractive open problem in extremal spectral graph theory.
+
+\section*{Statements and Declarations}
+
+\noindent\textbf{Funding.} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\smallskip
+\noindent\textbf{Ethics approval.} Not applicable.
+
+\smallskip
+\noindent\textbf{Data and code availability.} The accompanying Python script \texttt{verify\_results.py} (Online Resource~1) reproduces the numerical computations and exact rational certificates.
+
+\smallskip
+\noindent\textbf{Use of AI tools.} Large language model assistants (Google Gemini and OpenAI Codex) were used to assist in checking proofs, developing and reviewing the verification script, and polishing the exposition; the author reviewed, verified, and takes full responsibility for all mathematical arguments, computations, and text.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem[Alali et~al.(2026)]{AlaliRaniMirNisar2026}
+Alali AS, Rani K, Mir SA, Nisar J (2026) On a spectral concentration in Brouwer-type conjecture for a uniform caterpillar graphs. AIMS Math 11(5):15199--15214. \url{https://doi.org/10.3934/math.2026625}
+
+\bibitem[Aouchiche and Hansen(2013)]{AouchicheHansen2013}
+Aouchiche M, Hansen P (2013) Two Laplacians for the distance matrix of a graph. Linear Algebra Appl 439(1):21--33. \url{https://doi.org/10.1016/j.laa.2013.02.030}
+
+\bibitem[Aouchiche and Hansen(2014)]{AouchicheHansen2014}
+Aouchiche M, Hansen P (2014) Some properties of the distance Laplacian eigenvalues of a graph. Czechoslovak Math J 64(3):751--761. \url{https://doi.org/10.1007/s10587-014-0129-2}
+
+\bibitem[Brouwer and Haemers(2012)]{BrouwerHaemers2012}
+Brouwer AE, Haemers WH (2012) Spectra of Graphs. Springer, New York. \url{https://doi.org/10.1007/978-1-4614-1939-6}
+
+\bibitem[Fan(1949)]{Fan1949}
+Fan K (1949) On a theorem of Weyl concerning eigenvalues of linear transformations~I. Proc Natl Acad Sci USA 35(11):652--655. \url{https://doi.org/10.1073/pnas.35.11.652}
+
+\bibitem[Graham and Lov{\'a}sz(1978)]{GrahamLovasz1978}
+Graham RL, Lov{\'a}sz L (1978) Distance matrix polynomials of trees. Adv Math 29(1):60--88. \url{https://doi.org/10.1016/0001-8708(78)90005-1}
+
+\bibitem[Graham and Pollak(1971)]{GrahamPollak1971}
+Graham RL, Pollak HO (1971) On the addressing problem for loop switching. Bell Syst Tech J 50(8):2495--2519. \url{https://doi.org/10.1002/j.1538-7305.1971.tb02618.x}
+
+\bibitem[Huang(2026)]{Huang2026}
+Huang S (2026) On a distance Laplacian analog of Brouwer's conjecture for several classes of graphs. AIMS Math 11(10):33617--33633. \url{https://doi.org/10.3934/math.20261314} (arXiv:2606.06945).
+
+\bibitem[Kothari and Tudose(2026)]{KothariTudose2026}
+Kothari PK, Tudose S (2026) On Brouwer's Laplacian conjecture. Preprint, arXiv:2606.12197. \url{https://arxiv.org/abs/2606.12197}
+
+\bibitem[Mushtaq et~al.(2026)]{MushtaqPirzadaKhan2026}
+Mushtaq U, Pirzada S, Khan S (2026) On the sum of the eigenvalues of the distance Laplacian matrix of graphs with diameter three and four. Rev Un Mat Argentina 69(1):193--202. \url{https://doi.org/10.33044/revuma.5147}
+
+\bibitem[Pirzada and Khan(2023)]{PirzadaKhan2023}
+Pirzada S, Khan S (2023) On the sum of distance Laplacian eigenvalues of graphs. Tamkang J Math 54(1):83--91. \url{https://doi.org/10.5556/j.tkjm.54.2023.4120}
+
+\bibitem[Rather and Aouchiche(2025)]{RatherAouchiche2025}
+Rather BA, Aouchiche M (2025) Distance Laplacian spectra of graphs: a survey. Discrete Appl Math 361:136--195. \url{https://doi.org/10.1016/j.dam.2024.10.001}
+
+\bibitem[Schur(1923)]{Schur1923}
+Schur I (1923) {\"U}ber eine Klasse von Mittelbildungen mit Anwendungen auf die Determinantentheorie. Sitzungsber Berliner Math Ges 22:9--20.
+
+\bibitem[Zhou et~al.(2025)]{ZhouWangChai2025}
+Zhou Y, Wang L, Chai Y (2025) Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a graph. Comput Appl Math 44(3):138. \url{https://doi.org/10.1007/s40314-025-03095-0}
+
+\end{thebibliography}
+
+\end{document}

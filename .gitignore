@@ -1,0 +1,33 @@
+# Editorial Manager previews, returned PDFs, and private submission records
+COAM-*.pdf
+SUBMISSION_RECORD.md
+cover_letter.txt
+
+# Packaged submission archives
+*.zip
+
+# Third-party Springer Nature template files (obtain directly from Springer Nature)
+sn-jnl.cls
+sn-basic.bst
+
+# Local agent/OS/editor metadata
+.dsh-meow/
+.DS_Store
+Thumbs.db
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
